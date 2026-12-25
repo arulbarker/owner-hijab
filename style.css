@@ -22,7 +22,7 @@ button,a,select{touch-action:manipulation}
 .galat:empty{display:none}
 nav{position:fixed;z-index:5;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--garis);display:flex;padding-bottom:env(safe-area-inset-bottom)}
 nav b{display:none}
-nav a{flex:1;text-align:center;text-decoration:none;color:var(--redup);font-weight:600;font-size:14.5px;padding:17px 2px;border-top:3px solid transparent;margin-top:-1px}
+nav a{flex:1 1 auto;white-space:nowrap;text-align:center;text-decoration:none;color:var(--redup);font-weight:600;font-size:13.5px;padding:17px 2px;border-top:3px solid transparent;margin-top:-1px}
 nav a[aria-current]{color:#7a2e4d;border-color:#7a2e4d}
 main{max-width:720px;margin:0 auto;padding:26px 20px 110px;outline:0}
 main>h1{font-size:36px;line-height:1.08;margin:0 0 8px}
@@ -81,6 +81,16 @@ figure{margin:16px 0 24px}figcaption{font-weight:700;margin-bottom:8px}figure sv
 .rinci{margin:0}.rinci div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--garis)}.rinci dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums}
 .berkas{border:1.5px solid var(--garis);border-radius:16px;padding:18px;margin-bottom:14px}.berkas strong{font-size:18px}.berkas p{margin:4px 0 14px;color:var(--redup);line-height:1.5}
 .tunggu{color:var(--redup);padding:12px 0}
+.paket{list-style:none;margin:0 0 20px;padding:0}.paket li{display:flex;align-items:baseline;gap:14px;padding:9px 0;border-bottom:1px solid var(--garis)}.paket b{font:400 28px/1 Gloock,serif;color:var(--w);min-width:42px}
+.berkas .kabar{margin:12px 0 0}.berkas .kabar:empty{display:none}.berkas .tombol{margin:0 6px 8px 0}
+summary{cursor:pointer;touch-action:manipulation}
+.toko-ku{background:var(--muda);border-radius:16px;padding:0 18px;margin-bottom:20px}.toko-ku summary{font-weight:700;padding:14px 0}.toko-ku .bidang{padding-bottom:18px;margin:0}
+.tab{display:flex;gap:8px;flex-wrap:wrap}.tab button{flex:none;border:1.5px solid var(--w);background:#fff;color:var(--w);border-radius:22px;font-weight:700;font-size:15px;min-height:44px;padding:0 16px;cursor:pointer}.tab [aria-pressed=true]{background:var(--w);color:#fff}
+#siap h2{font-size:25px;line-height:1.2;color:var(--w);margin:28px 0 6px}
+.teks{scroll-margin-top:72px;border-bottom:1px solid var(--garis)}.teks summary{font-weight:600;padding:13px 0;line-height:1.35}.teks p{white-space:pre-line;overflow-wrap:anywhere;background:#e8f3ec;border-radius:14px;padding:14px 16px;margin:2px 0 10px;user-select:text}
+.teks button{border:0;background:#1d5b38;color:#fff;border-radius:10px;font-weight:700;padding:8px 20px;min-height:46px;margin-bottom:16px;cursor:pointer}
+mark{background:#ffe7a8;color:inherit;border-radius:4px;padding:0 2px}
+.kal{list-style:none;margin:0 0 24px;padding:0}.kal button{display:flex;gap:14px;align-items:center;width:100%;text-align:left;border:0;border-bottom:1px solid var(--garis);background:none;padding:11px 0;cursor:pointer}.kal b{font:400 24px/1 Gloock,serif;color:var(--w);min-width:34px}.kal strong,.kal small{display:block;line-height:1.35}.kal small{color:var(--redup);font-size:14.5px}
 #cap{position:fixed;inset:0;pointer-events:none;z-index:4;opacity:.075}
 .penuh-tunggu{min-height:100dvh;display:grid;place-content:center;text-align:center;color:var(--redup);padding:24px}
 @media(min-width:760px){

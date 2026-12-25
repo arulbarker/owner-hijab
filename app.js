@@ -1,6 +1,6 @@
 (function () {
   var app = document.getElementById('app'), cap = document.getElementById('cap');
-  var data = null, supplier = {}, KUNCI = 'owner-hijab';
+  var data = null, supplier = {}, siap = null, KUNCI = 'owner-hijab';
   var TAHAP = [['hijab', 'Grosir dan produsen hijab'], ['kain', 'Toko kain'], ['jahit', 'Konveksi dan jasa jahit'], ['printing', 'Printing dan laser cut'], ['label', 'Label merek'], ['kemasan', 'Kemasan'], ['alat', 'Alat jahit dan benang']];
   var KANAL = [['shopee_ongkir', 'Shopee, ikut Gratis Ongkir XTRA'], ['shopee_dasar', 'Shopee, tanpa program ongkir'], ['tiktok', 'TikTok Shop / Tokopedia'], ['wa', 'WhatsApp atau langsung']];
   var PESAN = {
@@ -9,6 +9,7 @@
     perangkat_berlebih: 'Email ini sudah dipakai di terlalu banyak perangkat bulan ini. Masuk dari perangkat yang biasa kamu pakai, atau hubungi kami lewat halaman pembelian di Lynk.',
     terlalu_sering: 'Terlalu banyak percobaan. Tunggu 1 menit lalu coba lagi.',
     data_tidak_lengkap: 'Tulis alamat email yang lengkap, misalnya nama@gmail.com.',
+    belum_punya: 'Menu ini terbuka setelah kamu membeli Paket Siap Jualan Hijab dengan email yang sama.',
     jatah_habis: 'Kamu sudah membuka 40 daftar supplier hari ini. Buka lagi besok.',
     sesi_habis: 'Kamu keluar karena akun ini dipakai di perangkat lain. Masuk lagi untuk melanjutkan.',
     sibuk: 'Server sedang ramai. Coba lagi sebentar.',
@@ -44,13 +45,13 @@
   }
 
   function keluar(teks) {
-    data = null; supplier = {}; cap.style.backgroundImage = '';
+    data = null; supplier = {}; siap = null; cap.style.backgroundImage = '';
     simpan({ token: null });
     layarMasuk(teks);
   }
 
   function terima(r) {
-    data = r; supplier = {};
+    data = r; supplier = {}; siap = null;
     var t = '<svg xmlns="http://www.w3.org/2000/svg" width="340" height="210"><text x="12" y="150" transform="rotate(-24 12 150)" font-family="sans-serif" font-size="15" fill="#2a2126">' + aman(r.email) + '</text></svg>';
     cap.style.backgroundImage = 'url("data:image/svg+xml,' + encodeURIComponent(t) + '")';
     gambar();
@@ -76,7 +77,7 @@
   }
 
   function bingkai(menu, judul, isi, sebelum) {
-    var m = [['', 'Panduan'], ['supplier', 'Supplier'], ['kalkulator', 'Kalkulator'], ['unduh', 'Unduh']];
+    var m = [['', 'Panduan'], ['supplier', 'Supplier'], ['kalkulator', 'Kalkulator']].concat(data.siap || window.LINK_SIAP ? [['siap', 'Siap Jualan']] : [], [['unduh', 'Unduh']]);
     document.title = judul + ' · Owner Hijab';
     app.innerHTML = '<nav aria-label="Menu utama"><b>Owner Hijab</b>' + m.map(function (x) {
       return '<a href="#/' + x[0] + '"' + (x[0] === menu ? ' aria-current="page"' : '') + '>' + x[1] + '</a>';
@@ -199,6 +200,10 @@
     var m = bingkai('unduh', 'Unduh', '<h1>Unduh</h1><p class="ket">Untuk dibuka tanpa internet. Kontak supplier hanya ada di menu Supplier supaya datanya bisa terus diperbarui.</p><div class="galat" role="alert"></div>' +
       '<div class="berkas"><strong>Panduan lengkap (PDF)</strong><p>Dua belas bab, contoh hitungan, dan lembar kerja.</p><button class="tombol" type="button" data-b="panduan">Unduh PDF</button></div>' +
       '<div class="berkas"><strong>Kalkulator (Excel)</strong><p>Harga jual, modal produksi, simulasi 6 bulan, dan catatan penjualan.</p><button class="tombol" type="button" data-b="kalkulator">Unduh Excel</button></div>');
+    pasangUnduh(m);
+  }
+
+  function pasangUnduh(m) {
     m.querySelectorAll('[data-b]').forEach(function (t) {
       var asal = t.textContent;
       t.onclick = function () {
@@ -215,11 +220,93 @@
     });
   }
 
+  var ISIAN = [['toko', 'Nama toko', 'nama toko', 'Contoh: Hijab Sari'], ['produk', 'Nama produk', 'nama produk', 'Contoh: Segi Empat Voal'], ['bahan', 'Bahan', 'bahan', 'Contoh: voal polos'], ['ukuran', 'Ukuran', 'ukuran', 'Contoh: 115 x 115 cm'], ['harga', 'Harga jual', 'harga', 'Contoh: Rp39.000']];
+
+  function salin(t, teks) {
+    var asal = t.dataset.asal || (t.dataset.asal = t.textContent);
+    navigator.clipboard.writeText(teks).then(function () { t.textContent = 'Tersalin'; }, function () { t.textContent = 'Tekan lama teksnya untuk menyalin'; });
+    setTimeout(function () { t.textContent = asal; }, 2000);
+  }
+
+  function layarSiap() {
+    if (!data.siap) return siapTerkunci();
+    var m = bingkai('siap', 'Siap Jualan', '<h1>Siap Jualan</h1><p class="tunggu">Memuat isi paket…</p>');
+    if (siap) return siapTampil(m);
+    minta('siap').then(function (r) {
+      if (r.ok) siap = r.isi;
+      if (!m.isConnected) return;
+      if (r.ok) return siapTampil(m);
+      m.innerHTML = '<h1>Siap Jualan</h1><p class="galat">' + pesan(r.alasan) + '</p><button class="tombol dua" type="button">Coba lagi</button>';
+      m.querySelector('button').onclick = layarSiap;
+    });
+  }
+
+  function siapTerkunci() {
+    if (!window.LINK_SIAP) return beranda();
+    var m = bingkai('siap', 'Siap Jualan', '<h1>Siap Jualan</h1><p class="ket">Teks jualan hijab yang tinggal disalin. Isi nama toko dan harga satu kali, semua teks ikut menyesuaikan.</p>' +
+      '<ul class="paket"><li><b>60</b> caption jualan</li><li><b>40</b> balasan chat</li><li><b>5</b> naskah live</li><li><b>20</b> naskah video pendek</li><li><b>30</b> hari kalender konten, bisa diunduh</li></ul>' +
+      '<div class="pesan"><span>Contoh balasan saat pembeli minta diskon</span><p>Terima kasih sudah tertarik, Kak. Untuk satu pcs harganya memang Rp39.000. Kalau ambil 3 pcs, saya bisa bantu potongan ongkir. Mau dihitungkan?</p></div>' +
+      '<div class="berkas"><strong>Paket Siap Jualan Hijab</strong><p>Bayar di Lynk memakai email <b>' + aman(data.email) + '</b> supaya menunya terbuka di akun ini.</p><a class="tombol" target="_blank" rel="noopener noreferrer" href="' + aman(window.LINK_SIAP) + '">Beli paket ini</a> <button class="tombol dua" type="button">Saya sudah membayar</button><p class="kabar" role="status"></p></div>');
+    var t = m.querySelector('button'), k = m.querySelector('.kabar');
+    t.onclick = function () {
+      t.disabled = true; k.textContent = 'Memeriksa pembayaran…';
+      minta('buka').then(function (r) {
+        t.disabled = false;
+        if (r.ok && r.siap) return terima(r);
+        k.textContent = r.ok ? 'Pembelian belum tercatat untuk email ini. Tunggu 1–2 menit setelah membayar, lalu coba lagi.' : pesan(r.alasan);
+      });
+    };
+  }
+
+  function siapTampil(m) {
+    var s = baca().siap || {}, toko = s.toko || {}, aktif = s.bagian || siap.bagian[0].nama;
+    var kosong = !ISIAN.some(function (x) { return toko[x[0]]; });
+    function isi(t) { return t.replace(/\{(\w+)\}/g, function (_, k) { return (toko[k] || '').trim() || '[' + ISIAN.filter(function (x) { return x[0] === k; })[0][2] + ']'; }); }
+    function catat() { simpan({ siap: { toko: toko, bagian: aktif } }); }
+    var tab = siap.bagian.map(function (b) { return b.nama; }).concat('Kalender');
+    m.innerHTML = '<h1>Siap Jualan</h1><p class="ket">Isi data tokomu satu kali. Bagian bertanda [kurung] perlu kamu lengkapi sendiri sebelum dikirim.</p>' +
+      '<details class="toko-ku"' + (kosong ? ' open' : '') + '><summary>Data tokoku</summary><div class="bidang">' + ISIAN.map(function (x) {
+        return '<label>' + x[1] + '<input data-k="' + x[0] + '" maxlength="80" autocomplete="off" placeholder="' + x[3] + '" value="' + aman(toko[x[0]]) + '"></label>';
+      }).join('') + '</div></details><div class="tab" role="group" aria-label="Jenis isi">' + tab.map(function (n) { return '<button type="button" data-n="' + n + '">' + n + '</button>'; }).join('') + '</div><div id="siap"></div>';
+    var w = m.querySelector('#siap');
+    function tulis(p, t) { p.innerHTML = aman(isi(t)).replace(/\[[^\]]+\]/g, '<mark>$&</mark>'); }
+    function tampil(buka) {
+      m.querySelectorAll('.tab button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.n === aktif); });
+      if (aktif === 'Kalender') return kalender();
+      var b = siap.bagian.filter(function (x) { return x.nama === aktif; })[0], datar = [];
+      w.innerHTML = b.grup.map(function (g) {
+        return '<h2>' + g.nama + '</h2>' + g.isi.map(function (x) {
+          datar.push(x);
+          return '<details class="teks"><summary>' + aman(x.judul) + '</summary><p></p><button type="button">Salin</button></details>';
+        }).join('');
+      }).join('');
+      w.querySelectorAll('.teks').forEach(function (d, i) {
+        var p = d.querySelector('p');
+        tulis(p, datar[i].teks);
+        d.querySelector('button').onclick = function () { salin(this, isi(datar[i].teks)); };
+        if (datar[i].judul === buka) { d.open = true; d.scrollIntoView({ block: 'start' }); d.querySelector('summary').focus({ preventScroll: true }); }
+      });
+    }
+    function kalender() {
+      w.innerHTML = '<h2>30 hari pertama</h2><p class="kecil">Ketuk judulnya untuk membuka teksnya.</p><ol class="kal">' + siap.kalender.map(function (x, i) {
+        return '<li><button type="button" data-i="' + i + '"><b>' + x.hari + '</b><span><strong>' + aman(x.judul) + '</strong><small>' + aman(x.bagian) + ' · ' + aman(x.tujuan) + '</small></span></button></li>';
+      }).join('') + '</ol><div class="galat" role="alert"></div><div class="berkas"><strong>Kalender konten (Excel)</strong><p>Untuk mencatat tanggal, tayangan, dan pesanan dari tiap konten.</p><button class="tombol" type="button" data-b="kalender">Unduh Excel</button></div>';
+      w.querySelectorAll('.kal button').forEach(function (t) {
+        t.onclick = function () { var x = siap.kalender[t.dataset.i]; aktif = x.bagian; catat(); tampil(x.judul); };
+      });
+      pasangUnduh(w);
+    }
+    m.querySelector('.tab').onclick = function (e) { var n = e.target.dataset.n; if (n) { aktif = n; catat(); tampil(); } };
+    m.querySelectorAll('[data-k]').forEach(function (i) { i.oninput = function () { toko[i.dataset.k] = i.value; catat(); if (aktif !== 'Kalender') { var t = []; siap.bagian.filter(function (x) { return x.nama === aktif; })[0].grup.forEach(function (g) { t = t.concat(g.isi); }); w.querySelectorAll('.teks p').forEach(function (p, n) { tulis(p, t[n].teks); }); } }; });
+    if (tab.indexOf(aktif) < 0) aktif = tab[0];
+    tampil();
+  }
+
   function gambar() {
     if (!data) return;
     var p = location.hash.replace(/^#\/?/, '').split('/');
     if (p[0] === 'bab') bab(Number(p[1]) - 1);
-    else ({ supplier: layarSupplier, kalkulator: layarHitung, unduh: layarUnduh }[p[0]] || beranda)();
+    else ({ supplier: layarSupplier, kalkulator: layarHitung, siap: layarSiap, unduh: layarUnduh }[p[0]] || beranda)();
   }
 
   function mulai() {
