@@ -1,7 +1,7 @@
 (function () {
   var app = document.getElementById('app'), cap = document.getElementById('cap');
   var data = null, supplier = {}, siap = null, KUNCI = 'owner-hijab';
-  var TAHAP = [['hijab', 'Grosir dan produsen hijab'], ['kain', 'Toko kain'], ['jahit', 'Konveksi dan jasa jahit'], ['printing', 'Printing dan laser cut'], ['label', 'Label merek'], ['kemasan', 'Kemasan'], ['alat', 'Alat jahit dan benang']];
+  var TAHAP = [['hijab', 'Grosir dan produsen hijab'], ['pusat', 'Pusat grosir dan pasar'], ['kain', 'Toko kain'], ['jahit', 'Konveksi dan jasa jahit'], ['printing', 'Printing dan laser cut'], ['label', 'Label merek'], ['kemasan', 'Kemasan'], ['alat', 'Alat jahit dan benang']];
   var KANAL = [['shopee_ongkir', 'Shopee, ikut Gratis Ongkir XTRA'], ['shopee_dasar', 'Shopee, tanpa program ongkir'], ['tiktok', 'TikTok Shop / Tokopedia'], ['wa', 'WhatsApp atau langsung']];
   var PESAN = {
     tidak_terdaftar: 'Email ini belum terdaftar. Pastikan sama dengan email saat membeli di Lynk. Kalau baru membayar, tunggu 1–2 menit lalu coba lagi.',
@@ -127,7 +127,7 @@
   function layarSupplier() {
     var pilih = baca().pilih || {};
     var total = data.pilihan.reduce(function (a, x) { return a + x[3]; }, 0);
-    var m = bingkai('supplier', 'Supplier', '<h1>Supplier</h1><p class="ket">' + total.toLocaleString('id-ID') + ' kontak. Pilih kebutuhan, lalu kotanya. Data dari Google Maps, jadi cek dulu dengan Tujuh uji di Bab 8 sebelum membayar.</p>' +
+    var m = bingkai('supplier', 'Supplier', '<h1>Supplier</h1><p class="ket">' + total.toLocaleString('id-ID') + ' kontak. Pilih kebutuhan, lalu kotanya. Data dari Google Maps, jadi cek dulu dengan cara di Bab 8 sebelum membayar. Tulisan “Area” berarti tokonya ada di dalam atau dekat pusat grosir itu. Konveksi dan toko kain yang menyebut hijab atau busana muslim ada di urutan teratas.</p>' +
       '<div class="bidang pilih"><label>Cari apa?<select id="tahap">' + TAHAP.map(function (x) { return '<option value="' + x[0] + '">' + x[1] + '</option>'; }).join('') + '</select></label>' +
       '<label>Di kota mana?<select id="kota"></select></label></div><div id="hasil" aria-live="polite"></div>');
     var tahap = m.querySelector('#tahap'), kota = m.querySelector('#kota'), hasil = m.querySelector('#hasil');
