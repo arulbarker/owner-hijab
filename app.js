@@ -127,9 +127,9 @@
   function layarSupplier() {
     var pilih = baca().pilih || {};
     var total = data.pilihan.reduce(function (a, x) { return a + x[3]; }, 0);
-    var m = bingkai('supplier', 'Supplier', '<h1>Supplier</h1><p class="ket">' + total.toLocaleString('id-ID') + ' kontak. Pilih kebutuhan, lalu kotanya. Data dari Google Maps, jadi cek dulu dengan cara di Bab 8 sebelum membayar. Tulisan “Area” berarti tokonya ada di dalam atau dekat pusat grosir itu. Konveksi dan toko kain yang menyebut hijab atau busana muslim ada di urutan teratas.</p>' +
+    var m = bingkai('supplier', 'Supplier', '<h1>Supplier</h1><p class="ket">' + total.toLocaleString('id-ID') + ' kontak. Pilih kebutuhan, lalu kotanya. Data dari Google Maps, jadi cek dulu dengan cara di Bab 8 sebelum membayar.</p>' +
       '<div class="bidang pilih"><label>Cari apa?<select id="tahap">' + TAHAP.map(function (x) { return '<option value="' + x[0] + '">' + x[1] + '</option>'; }).join('') + '</select></label>' +
-      '<label>Di kota mana?<select id="kota"></select></label></div><div id="hasil" aria-live="polite"></div>');
+      '<label>Di kota mana?<select id="kota"></select></label></div><div id="hasil" aria-live="polite"></div><p class="kecil">Tulisan “Area” berarti tokonya ada di dalam atau dekat pusat grosir itu. Konveksi dan toko kain yang menyebut hijab atau busana muslim ada di urutan teratas.</p>');
     var tahap = m.querySelector('#tahap'), kota = m.querySelector('#kota'), hasil = m.querySelector('#hasil');
     if (pilih.tahap) tahap.value = pilih.tahap;
     function isiKota(terpilih) {
