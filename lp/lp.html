@@ -1,0 +1,197 @@
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Owner Hijab: database supplier hijab per kota</title>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800&family=Gloock&display=swap");
+body{margin:0}
+.oh{--w:#5b1f39;--w2:#7a2e4d;--e:#f0b648;--t:#2a2126;--r:#65535b;--g:#e6dade;--m:#f8f0f2;container-type:inline-size;font:400 17px/1.6 Figtree,system-ui,sans-serif;color:var(--t);background:#fff;text-align:left;overflow:hidden;-webkit-text-size-adjust:100%}
+.oh *{box-sizing:border-box}
+.oh h1,.oh h2,.oh h3,.oh p,.oh ul,.oh ol,.oh dl,.oh dd{margin:0;padding:0}
+.oh ul,.oh ol{list-style:none}
+.oh h1,.oh h2{font-family:Gloock,Georgia,serif;font-weight:400;text-wrap:balance;color:inherit;letter-spacing:-.01em}
+.oh h1{font-size:clamp(44px,13cqi,84px);line-height:1}
+.oh h2{font-size:clamp(33px,8.6cqi,52px);line-height:1.08;margin-bottom:14px}
+.oh h3{font:800 19px/1.3 Figtree,system-ui,sans-serif;color:inherit}
+.oh section{padding:60px 22px}
+.oh .isi{max-width:1040px;margin:0 auto}
+.oh .ket{color:var(--r);max-width:58ch;margin-bottom:26px}
+.oh .gelap{background:var(--w);color:#fff}
+.oh .muda{background:var(--m)}
+.oh .beli{display:block;text-align:center;background:var(--e);color:#33101f;font-weight:800;font-size:19px;line-height:1.25;padding:19px 22px;border-radius:12px;text-decoration:none}
+.oh .beli:hover{background:#ffc961}
+.oh a:focus-visible,.oh select:focus-visible,.oh summary:focus-visible{outline:3px solid #2673d9;outline-offset:3px}
+.oh .kecil{font-size:15px;line-height:1.5;text-wrap:pretty}
+.oh .hp{border:9px solid #1d1319;border-radius:38px;overflow:hidden;background:#fff;max-width:290px;margin:0 auto}
+.oh .hp img{display:block;width:100%;height:auto}
+.oh .buka{padding:52px 22px 0}
+.oh .buka p{font-size:19px;line-height:1.5;margin:20px 0 26px;max-width:36ch}
+.oh .buka .kecil{font-size:15px;margin:12px 0 0;max-width:none;text-align:center}
+.oh .buka .hp{margin-top:40px;border-bottom:0;border-radius:38px 38px 0 0;max-height:430px}
+.oh .cek{border:2px solid var(--w);border-radius:18px;padding:22px 20px}
+.oh .cek label{display:block;font-weight:700;margin-bottom:6px}
+.oh .cek select{width:100%;height:54px;font:600 17px Figtree,system-ui,sans-serif;color:var(--t);background:#fff;border:1.5px solid #a08d96;border-radius:12px;padding:0 12px}
+.oh .cek .jml{font:400 30px/1.15 Gloock,Georgia,serif;color:var(--w2);margin:22px 0 10px}
+.oh .cek li{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid var(--g)}
+.oh .cek[hidden]{display:none}
+.oh .butuh li{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:14px;padding:13px 0;border-top:1px solid var(--g)}
+.oh .butuh li:last-child{border-bottom:1px solid var(--g)}
+.oh .butuh b{font:400 36px/1 Gloock,Georgia,serif;color:var(--w2)}
+.oh .butuh span{color:var(--r);font-size:16px;line-height:1.4}
+.oh .butuh strong{display:block;color:var(--t);font-size:18px}
+.oh .wilayah{padding-top:56px}
+.oh .peta{display:block;width:calc(100% + 44px);max-width:none;height:190px;object-fit:cover;object-position:41% 50%;margin:20px -22px 22px}
+.oh .kota{columns:2;column-gap:26px}
+.oh .kota li{display:flex;justify-content:space-between;gap:8px;break-inside:avoid;padding:7px 0;border-bottom:1px solid #ffffff2e;font-size:15.5px;line-height:1.4}
+.oh .kota b{color:var(--e)}
+.oh .wilayah summary{cursor:pointer;font-weight:700;padding:18px 0;text-decoration:underline;text-underline-offset:4px}
+.oh .jalur{display:grid;gap:14px}
+.oh .jalur li{background:#fff;border-radius:16px;padding:22px 20px}
+.oh .jalur .modal{font:400 29px/1.15 Gloock,Georgia,serif;color:var(--w2);margin:4px 0 10px}
+.oh .dua{display:grid;gap:34px}
+.oh dl.nota{border-top:2px solid var(--t);max-width:460px}
+.oh .nota div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--g)}
+.oh .nota dd{font-variant-numeric:tabular-nums;white-space:nowrap}
+.oh .nota .akhir{font-weight:800;font-size:21px;color:var(--w2);border-bottom:2px solid var(--t)}
+.oh .bab{counter-reset:b}
+.oh .bab li{counter-increment:b;display:grid;grid-template-columns:34px 1fr;padding:8px 0;border-top:1px solid var(--g);font-weight:600;line-height:1.4}
+.oh .bab li::before{content:counter(b);color:var(--w2);font-weight:800}
+.oh .mula li{padding:16px 0;border-top:1px solid var(--g);line-height:1.5}
+.oh .mula li:first-child{border-top:0;padding-top:0}
+.oh .mula strong{display:block;font-size:20px;line-height:1.3;color:var(--w2);margin-bottom:3px}
+.oh .jujur{border-left:6px solid var(--e);padding-left:20px}
+.oh .jujur p+p{margin-top:14px}
+.oh .harga{font:400 clamp(62px,18cqi,104px)/1 Gloock,Georgia,serif;color:var(--e);margin:6px 0 8px}
+.oh .dapat li{padding:13px 0;border-top:1px solid #ffffff2e;line-height:1.45}
+.oh .dapat strong{display:block;font-size:18px}
+.oh .dapat{margin:26px 0}
+.oh .cara{counter-reset:c;margin-top:30px}
+.oh .cara li{counter-increment:c;padding:5px 0}
+.oh .cara li::before{content:counter(c) ". ";font-weight:800;color:var(--e)}
+.oh details.t,.oh .tanya details{border-top:1px solid var(--g)}
+.oh .tanya details:last-child{border-bottom:1px solid var(--g)}
+.oh .tanya summary{cursor:pointer;font-weight:700;font-size:18px;line-height:1.35;padding:17px 0 17px 22px;text-indent:-22px}
+.oh .tanya details p{padding:0 0 19px 22px;max-width:62ch;color:var(--r)}
+.oh .tutup{text-align:center}
+.oh .tutup .beli{max-width:460px;margin:24px auto 18px}
+.oh .tutup .kecil{color:var(--r);max-width:56ch;margin:0 auto}
+@container (min-width:520px){
+.oh .beli{max-width:400px}.oh .buka .kecil{max-width:400px}
+}
+@container (min-width:680px){
+.oh h1{font-size:clamp(48px,7.8cqi,84px)}
+.oh h2{font-size:clamp(36px,5.4cqi,52px)}
+.oh .harga{font-size:clamp(62px,9.8cqi,104px)}
+.oh section{padding:72px 32px}
+.oh .buka{padding:56px 32px 0}
+.oh .buka .isi,.oh .dua{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.oh .buka .hp{max-width:330px;max-height:560px;margin-top:0;align-self:end}
+.oh .buka .kecil{text-align:left;padding-bottom:52px}
+.oh .kota{columns:3}.oh .jalur{grid-template-columns:repeat(3,1fr)}
+.oh .jalur .modal{font-size:25px}
+.oh .peta{width:100%;height:auto;margin:22px 0 26px}
+.oh .dua.atas{align-items:start}
+.oh .tanya{max-width:760px;margin:0 auto}
+}
+@container (min-width:960px){
+.oh section{padding:92px 40px}
+.oh .buka{padding:80px 40px 0}
+.oh .buka .isi,.oh .dua{gap:70px}
+.oh .buka .kecil{padding-bottom:64px}
+.oh .kota{columns:4}.oh .jalur .modal{font-size:29px}
+}
+@container (min-width:1500px){
+.oh{font-size:18px}
+.oh .isi{max-width:1200px}
+.oh .isi.tanya{max-width:820px}
+.oh h1{font-size:94px}.oh h2{font-size:58px}
+.oh .hp{max-width:340px}.oh .buka .hp{max-width:380px;max-height:640px}
+.oh .buka p{font-size:21px}.oh .buka .kecil{font-size:16px}
+}
+@media (max-height:480px) and (orientation:landscape){
+.oh h1{font-size:clamp(34px,5.4cqi,48px)}
+.oh .buka{padding-top:26px}
+.oh .buka p{font-size:17px;margin:12px 0 16px}
+.oh .buka .kecil{font-size:15px;margin:8px 0 0;padding-bottom:26px}
+.oh .buka .hp{max-height:330px}
+}
+</style>
+<div class="oh">
+<section class="gelap buka"><div class="isi">
+<div><h1>Supplier hijab, tinggal pilih kotanya.</h1>
+<p>13.858 kontak grosir hijab, toko kain, konveksi, sampai kemasan. Cocok untuk pemula, karena langkah dan kalkulator untungnya sudah disiapkan.</p>
+<a class="beli" href="https://lynk.id/arullagi/v5xkyxkze6n9/checkout">Ambil akses Rp99.000</a><p class="kecil">Sekali bayar. Dibuka di HP atau laptop.</p></div>
+<div class="hp"><img src="https://arulbarker.github.io/panduan/aset/owner-hijab/supplier-hijab.webp" width="560" height="1115" alt="Menu Supplier di Owner Hijab. Nama dan nomor supplier disamarkan."></div>
+</div></section>
+
+<section class="muda"><div class="isi dua atas">
+<div><h2>Belum pernah jualan? Mulai dari sini.</h2>
+<p class="ket">Panduannya dimulai dari nol. Kamu tidak perlu langsung menyetok atau punya merek sendiri.</p></div>
+<ul class="mula"><li><strong>Mulai dari Rp300 ribu, tanpa stok</strong>Itu contoh modal dropship. Stoknya dipegang supplier, dan kamu belajar menjual dulu.</li><li><strong>Chatnya tinggal disalin</strong>Ada contoh pesan pertama ke supplier. Lengkapi nama dan kotamu, lalu kirim.</li><li><strong>Tahu untungnya sebelum menjual</strong>Masukkan harga ke kalkulator, lalu lihat laba bersih per pesanan.</li><li><strong>Satu tugas kecil setiap hari</strong>Rencana 30 hari menuntunmu dari memilih jalur sampai mengejar pesanan pertama.</li></ul>
+</div></section>
+
+<section><div class="isi dua atas">
+<div><h2>Butuh apa? Pilih, lalu buka kontaknya.</h2>
+<p class="ket">Lokasinya bisa dibuka di Maps. Nomornya bisa langsung dicoba lewat WhatsApp, jadi kamu tidak perlu mencari satu per satu.</p>
+<ul class="butuh"><li><b>1.673</b><span><strong>Grosir hijab jadi</strong>Untuk dropship dan reseller</span></li><li><b>63</b><span><strong>Pusat grosir dan pasar</strong>Pasar Baru, Tanah Abang, dan lainnya</span></li><li><b>5.458</b><span><strong>Konveksi dan penjahit</strong>Untuk menjahitkan modelmu</span></li><li><b>3.915</b><span><strong>Toko kain</strong>Untuk membuat hijab sendiri</span></li><li><b>435</b><span><strong>Alat jahit dan aksesori</strong>Benang dan pelengkap jahit</span></li><li><b>2.040</b><span><strong>Toko kemasan</strong>Untuk membungkus pesanan</span></li><li><b>125</b><span><strong>Printing dan laser cut</strong>Untuk motif dan potongan tepi</span></li><li><b>149</b><span><strong>Pembuat label</strong>Untuk merek sendiri</span></li></ul></div>
+<div class="cek" id="oh-cek" hidden><h3>Ada berapa di kotamu?</h3>
+<p class="kecil" style="margin:4px 0 18px">Pilih kota untuk melihat jumlah kontaknya.</p>
+<label for="oh-kota">Kota atau kabupaten</label><select id="oh-kota"></select>
+<div aria-live="polite"><p class="jml" id="oh-jml"></p><ul id="oh-rinci"></ul></div></div>
+</div></section>
+
+<section class="gelap wilayah"><div class="isi">
+<h2>127 kota dan kabupaten</h2><p>Paling banyak di Pulau Jawa. Ada juga Medan, Denpasar, Makassar, dan Palembang.</p>
+<img class="peta" src="https://arulbarker.github.io/panduan/aset/owner-hijab/peta.webp" width="1100" height="204" alt="Peta sebaran supplier, paling padat di Pulau Jawa">
+<ul class="kota"><li>Jakarta Pusat<b>442</b></li><li>Kota Bandung<b>427</b></li><li>Kota Surabaya<b>423</b></li><li>Kab. Bandung<b>375</b></li><li>Kota Semarang<b>344</b></li><li>Kota Tangerang<b>325</b></li><li>Jakarta Barat<b>322</b></li><li>Kota Medan<b>312</b></li><li>Kota Denpasar<b>298</b></li><li>Jakarta Timur<b>277</b></li><li>Kota Tasikmalaya<b>277</b></li><li>Kota Malang<b>274</b></li><li>Kota Surakarta<b>264</b></li><li>Kota Makassar<b>263</b></li><li>Kab. Sleman<b>261</b></li><li>Kab. Sidoarjo<b>254</b></li></ul>
+<details><summary>Lihat 111 kota dan kabupaten lainnya</summary><ul class="kota"><li>Kab. Bekasi<b>250</b></li><li>Kab. Tangerang<b>247</b></li><li>Kota Tangerang Selatan<b>246</b></li><li>Kab. Sukoharjo<b>241</b></li><li>Kab. Bantul<b>236</b></li><li>Kab. Klaten<b>232</b></li><li>Jakarta Selatan<b>224</b></li><li>Kab. Kudus<b>215</b></li><li>Kota Depok<b>214</b></li><li>Kab. Pekalongan<b>210</b></li><li>Kota Bekasi<b>210</b></li><li>Kab. Bogor<b>206</b></li><li>Kota Palembang<b>206</b></li><li>Kota Yogyakarta<b>201</b></li><li>Jakarta Utara<b>198</b></li><li>Kab. Jepara<b>188</b></li><li>Kab. Malang<b>188</b></li><li>Kota Bandar Lampung<b>173</b></li><li>Kab. Cirebon<b>172</b></li><li>Kab. Garut<b>160</b></li><li>Kab. Tulungagung<b>157</b></li><li>Kota Pekanbaru<b>156</b></li><li>Kota Bukittinggi<b>153</b></li><li>Kota Cimahi<b>135</b></li><li>Kab. Karawang<b>130</b></li><li>Kab. Demak<b>128</b></li><li>Kota Padang<b>124</b></li><li>Kota Banjarmasin<b>119</b></li><li>Kab. Gresik<b>112</b></li><li>Kota Pekalongan<b>111</b></li><li>Kab. Banyumas<b>110</b></li><li>Kota Bogor<b>110</b></li><li>Kab. Badung<b>105</b></li><li>Kab. Magelang<b>102</b></li><li>Kota Serang<b>100</b></li><li>Kab. Kediri<b>98</b></li><li>Kab. Mojokerto<b>98</b></li><li>Kab. Tegal<b>94</b></li><li>Kota Samarinda<b>93</b></li><li>Kab. Jember<b>90</b></li><li>Kab. Karanganyar<b>87</b></li><li>Kota Batam<b>87</b></li><li>Kab. Bandung Barat<b>84</b></li><li>Kab. Sukabumi<b>83</b></li><li>Kab. Agam<b>82</b></li><li>Kota Bengkulu<b>78</b></li><li>Kota Balikpapan<b>75</b></li><li>Kab. Tasikmalaya<b>74</b></li><li>Kota Jambi<b>72</b></li><li>Kota Mataram<b>69</b></li><li>Kota Pontianak<b>68</b></li><li>Kab. Purwakarta<b>65</b></li><li>Kota Cirebon<b>65</b></li><li>Kab. Boyolali<b>55</b></li><li>Kab. Gowa<b>55</b></li><li>Kab. Deli Serdang<b>53</b></li><li>Kota Banda Aceh<b>52</b></li><li>Kab. Ciamis<b>50</b></li><li>Kota Palu<b>50</b></li><li>Kota Sukabumi<b>49</b></li><li>Kota Kediri<b>44</b></li><li>Kota Madiun<b>44</b></li><li>Kab. Batang<b>43</b></li><li>Kab. Madiun<b>41</b></li><li>Kab. Gianyar<b>40</b></li><li>Kab. Pemalang<b>39</b></li><li>Kota Kendari<b>38</b></li><li>Kab. Lombok Barat<b>36</b></li><li>Kab. Sragen<b>32</b></li><li>Kota Manado<b>32</b></li><li>Kota Magelang<b>31</b></li><li>Kota Mojokerto<b>31</b></li><li>Kota Tegal<b>29</b></li><li>Kab. Aceh Besar<b>28</b></li><li>Kota Batu<b>26</b></li><li>Kab. Sumedang<b>24</b></li><li>Kab. Serang<b>21</b></li><li>Kab. Semarang<b>20</b></li><li>Kab. Brebes<b>19</b></li><li>Kab. Magetan<b>19</b></li><li>Kota Cilegon<b>19</b></li><li>Kab. Kubu Raya<b>17</b></li><li>Kab. Lampung Selatan<b>13</b></li><li>Kab. Purbalingga<b>13</b></li><li>Kab. Jombang<b>12</b></li><li>Kab. Kuningan<b>12</b></li><li>Kab. Bangkalan<b>10</b></li><li>Kab. Banyuasin<b>9</b></li><li>Kab. Trenggalek<b>8</b></li><li>Kab. Banjar<b>7</b></li><li>Kab. Blitar<b>7</b></li><li>Kab. Kendal<b>7</b></li><li>Kab. Minahasa<b>6</b></li><li>Kab. Barito Kuala<b>5</b></li><li>Kab. Gunungkidul<b>5</b></li><li>Kab. Maros<b>5</b></li><li>Kab. Kampar<b>4</b></li><li>Kab. Sigi<b>4</b></li><li>Kab. Tabanan<b>4</b></li><li>Kab. Kulon Progo<b>3</b></li><li>Kab. Muaro Jambi<b>3</b></li><li>Kab. Indramayu<b>2</b></li><li>Kab. Lamongan<b>2</b></li><li>Kab. Lombok Tengah<b>2</b></li><li>Kab. Padang Pariaman<b>2</b></li><li>Kota Binjai<b>2</b></li><li>Kab. Cianjur<b>1</b></li><li>Kab. Kutai Kartanegara<b>1</b></li><li>Kab. Nganjuk<b>1</b></li><li>Kab. Subang<b>1</b></li><li>Kab. Temanggung<b>1</b></li></ul></details>
+</div></section>
+
+<section class="muda"><div class="isi">
+<h2>Mulai sesuai modalmu</h2><p class="ket">Kebutuhan suppliernya berbeda di tiap jalur. Panduannya merinci modal, langkah, dan risikonya.</p>
+<ul class="jalur">
+<li><h3>Dropship</h3><p class="modal">Rp300 ribu</p><p>Tanpa stok. Cari grosir hijab yang mau mengirim atas nama tokomu.</p></li>
+<li><h3>Reseller</h3><p class="modal">Rp1–3 juta</p><p>Beli grosir, simpan stok sendiri, dan atur pelayanannya.</p></li>
+<li><h3>Merek sendiri</h3><p class="modal">Rp6–10 juta</p><p>Mulai dari toko kain dan konveksi, sampai label dan kemasan.</p></li>
+</ul><p class="kecil" style="margin-top:16px;color:var(--r)">Angka modal adalah contoh dari panduan.</p>
+<div style="margin-top:26px"><a class="beli" href="https://lynk.id/arullagi/v5xkyxkze6n9/checkout">Ambil akses Rp99.000</a></div>
+</div></section>
+
+<section><div class="isi dua">
+<div><h2>Dijual Rp39.000, untungnya bukan Rp23.000.</h2>
+<p class="ket">Potongan marketplace, kemasan, dan promosi ikut mengurangi. Masukkan angkamu ke kalkulator sebelum menentukan harga.</p>
+<dl class="nota"><div><dt>Harga jual</dt><dd>Rp39.000</dd></div><div><dt>Harga kulakan</dt><dd>−Rp16.000</dd></div><div><dt>Kemasan</dt><dd>−Rp1.500</dd></div><div><dt>Potongan marketplace</dt><dd>−Rp8.075</dd></div><div><dt>Promosi</dt><dd>−Rp1.950</dd></div><div><dt>Cadangan retur</dt><dd>−Rp780</dd></div><div class="akhir"><dt>Laba bersih</dt><dd>Rp10.695</dd></div></dl>
+<p class="kecil" style="margin-top:12px;color:var(--r)">Contoh hitungan Shopee. Tarif marketplace bisa berubah.</p></div>
+<div class="hp"><img src="https://arulbarker.github.io/panduan/aset/owner-hijab/layar-kalkulator.webp" width="560" height="1115" alt="Kalkulator Owner Hijab menampilkan laba bersih Rp10.695 per pesanan"></div>
+</div></section>
+
+<section class="muda"><div class="isi dua">
+<div><h2>Bingung mulai? Ikuti rencana 30 hari.</h2>
+<p class="ket">Setiap hari ada satu tugas kecil, dari menentukan jalur sampai mengejar pesanan pertama. Rencana ini ada di Bab 12.</p>
+<ol class="bab"><li>Pilih jalurmu</li><li>Kenali produknya</li><li>Hitungan yang wajib kamu kuasai</li><li>Jalur 1: Dropship</li><li>Jalur 2: Reseller</li><li>Jalur 3: Merek sendiri</li><li>Simulasi enam bulan</li><li>Memilih supplier tanpa tertipu</li><li>Jualan sampai ada yang membeli lagi</li><li>Mengurus toko setiap hari</li><li>Izin, merek, dan pajak</li><li>Rencana 30 hari</li></ol></div>
+<div class="hp"><img src="https://arulbarker.github.io/panduan/aset/owner-hijab/layar-rencana.webp" width="560" height="1115" alt="Tabel rencana 30 hari di Bab 12"></div>
+</div></section>
+
+<section><div class="isi"><div class="jujur">
+<h2>Cek dulu sebelum bayar supplier</h2>
+<p>Kontaknya dihimpun dari Google Maps pada akhir Desember 2026 dan belum kami hubungi satu per satu. Ada kemungkinan toko pindah, tutup, atau nomornya berganti.</p>
+<p>Bab 8 memandu cara menyaringnya, dari pesan pertama sampai membeli sampel, dan tanda-tanda yang perlu dihindari. Lakukan itu sebelum mengirim uang.</p>
+</div></div></section>
+
+<section class="gelap"><div class="isi dua atas">
+<div><h2>Owner Hijab</h2><p class="harga">Rp99.000</p><p>Sekali bayar, tanpa langganan.</p>
+<ol class="cara"><li>Bayar memakai email yang aktif.</li><li>Buka tautan produk dari Lynk.</li><li>Masuk dengan email yang sama. Tidak perlu kata sandi.</li></ol></div>
+<div><ul class="dapat" style="margin-top:0"><li><strong>13.858 kontak supplier</strong>Disaring per kebutuhan dan kota, di web</li><li><strong>Panduan 12 bab</strong>Versi web dan PDF</li><li><strong>Kalkulator untung</strong>Versi web dan Excel</li><li><strong>Rencana 30 hari</strong>Satu tugas kecil setiap hari</li></ul>
+<a class="beli" href="https://lynk.id/arullagi/v5xkyxkze6n9/checkout">Beli Owner Hijab, Rp99.000</a></div>
+</div></section>
+
+<section><div class="isi tanya"><h2>Yang sering ditanyakan</h2><details><summary>Apa bisa untuk pemula?</summary><p>Bisa. Panduannya dimulai dari memilih jalur dan mengenal bahan, lalu ada satu tugas kecil per hari selama 30 hari.</p></details><details><summary>Apakah semua supplier sudah dites?</summary><p>Belum. Kontaknya dihimpun dari Google Maps dan belum kami hubungi satu per satu. Karena itu Bab 8 berisi cara mengeceknya sebelum kamu membayar.</p></details><details><summary>Apakah suppliernya pasti melayani dropship?</summary><p>Tidak semuanya. Tanyakan dulu ke suppliernya. Contoh pesannya sudah ada di panduan, tinggal salin.</p></details><details><summary>Bukanya lewat apa?</summary><p>Lewat browser di HP atau laptop. Masuk memakai email yang kamu pakai saat membayar, tanpa kata sandi. Satu email untuk 3 perangkat milikmu.</p></details><details><summary>Apakah kontak supplier bisa diunduh?</summary><p>Tidak. Kontak supplier hanya bisa dibuka di web. Yang bisa diunduh adalah PDF panduan dan kalkulator Excel.</p></details><details><summary>Apakah pasti untung?</summary><p>Tidak ada yang bisa menjaminnya. Di panduan ada simulasi sepi, sedang, dan ramai supaya kamu bisa bersiap.</p></details><details><summary>Bayarnya berapa kali?</summary><p>Sekali, Rp99.000.</p></details></div></section>
+
+<section class="muda tutup"><div class="isi"><h2>Mulai dari suppliernya.</h2>
+<a class="beli" href="https://lynk.id/arullagi/v5xkyxkze6n9/checkout">Ambil akses Rp99.000</a><p class="kecil">Angka modal dan laba di halaman ini adalah contoh hitungan. Hasil tiap usaha berbeda.</p></div></section>
+</div>
+<script>
+(function(){var d={"t":["Grosir hijab jadi","Pusat grosir dan pasar","Konveksi dan penjahit","Toko kain","Alat jahit dan aksesori","Toko kemasan","Printing dan laser cut","Pembuat label"],"k":{"Kab. Aceh Besar":[2,0,14,9,0,3,0,0],"Kab. Agam":[2,0,64,11,0,5,0,0],"Kab. Badung":[0,0,61,23,0,20,0,1],"Kota Balikpapan":[2,0,24,28,0,20,0,1],"Kota Banda Aceh":[1,0,25,18,0,8,0,0],"Kota Bandar Lampung":[19,1,61,58,0,33,1,0],"Kab. Bandung":[68,1,120,120,4,38,11,13],"Kota Bandung":[63,3,120,120,25,60,15,21],"Kab. Bandung Barat":[16,0,46,16,0,5,1,0],"Kab. Bangkalan":[3,0,7,0,0,0,0,0],"Kab. Banjar":[0,0,2,3,0,2,0,0],"Kota Banjarmasin":[4,0,26,60,13,16,0,0],"Kab. Bantul":[25,0,120,29,10,48,0,4],"Kab. Banyuasin":[3,0,6,0,0,0,0,0],"Kab. Banyumas":[5,0,58,29,0,18,0,0],"Kab. Barito Kuala":[0,0,1,0,0,4,0,0],"Kota Batam":[3,1,32,39,0,12,0,0],"Kab. Batang":[4,0,20,13,3,3,0,0],"Kota Batu":[3,0,7,7,0,9,0,0],"Kab. Bekasi":[32,1,120,48,0,45,1,3],"Kota Bekasi":[10,0,86,56,0,51,3,4],"Kota Bengkulu":[2,0,30,27,0,19,0,0],"Kota Binjai":[0,0,2,0,0,0,0,0],"Kab. Blitar":[4,0,3,0,0,0,0,0],"Kota Bogor":[10,2,48,27,0,19,2,2],"Kab. Bogor":[10,0,120,44,0,29,1,2],"Kab. Boyolali":[1,0,41,11,2,0,0,0],"Kab. Brebes":[2,0,10,4,0,3,0,0],"Kota Bukittinggi":[35,1,30,81,0,6,0,0],"Kab. Ciamis":[3,0,28,11,1,5,0,2],"Kab. Cianjur":[0,0,0,1,0,0,0,0],"Kota Cilegon":[3,0,6,5,0,5,0,0],"Kota Cimahi":[9,0,78,28,3,13,2,2],"Kab. Cirebon":[31,1,55,63,0,19,1,2],"Kota Cirebon":[14,1,8,24,0,18,0,0],"Kab. Deli Serdang":[2,0,24,13,5,8,0,1],"Kab. Demak":[28,0,52,25,1,18,3,1],"Kota Denpasar":[2,1,120,112,0,60,1,2],"Kota Depok":[20,0,106,34,0,45,6,3],"Kab. Garut":[13,0,86,42,0,18,0,1],"Kab. Gianyar":[0,0,16,16,0,8,0,0],"Kab. Gowa":[3,0,30,14,1,7,0,0],"Kab. Gresik":[18,0,31,37,0,26,0,0],"Kab. Gunungkidul":[1,0,3,1,0,0,0,0],"Kab. Indramayu":[0,0,1,1,0,0,0,0],"Jakarta Barat":[14,1,120,87,25,60,9,6],"Jakarta Pusat":[195,11,70,120,17,20,7,2],"Jakarta Selatan":[23,2,74,86,2,28,5,4],"Jakarta Timur":[38,2,120,66,5,38,5,3],"Jakarta Utara":[6,3,96,52,1,27,9,4],"Kota Jambi":[5,1,20,38,0,8,0,0],"Kab. Jember":[18,0,44,20,0,8,0,0],"Kab. Jepara":[51,0,51,71,0,15,0,0],"Kab. Jombang":[4,0,1,6,0,1,0,0],"Kab. Kampar":[1,0,1,1,0,1,0,0],"Kab. Karanganyar":[8,0,31,30,3,14,0,1],"Kab. Karawang":[23,0,75,21,0,11,0,0],"Kab. Kediri":[26,0,41,16,0,15,0,0],"Kota Kediri":[8,0,11,9,0,16,0,0],"Kab. Kendal":[3,0,4,0,0,0,0,0],"Kota Kendari":[5,0,7,11,0,15,0,0],"Kab. Klaten":[14,0,120,76,1,20,0,1],"Kab. Kubu Raya":[0,0,12,4,0,1,0,0],"Kab. Kudus":[43,1,82,66,0,22,1,0],"Kab. Kulon Progo":[2,0,1,0,0,0,0,0],"Kab. Kuningan":[0,0,6,4,0,2,0,0],"Kab. Kutai Kartanegara":[0,0,0,1,0,0,0,0],"Kab. Lamongan":[1,0,1,0,0,0,0,0],"Kab. Lampung Selatan":[0,0,8,2,0,2,0,1],"Kab. Lombok Barat":[1,0,16,13,0,6,0,0],"Kab. Lombok Tengah":[0,0,1,0,0,1,0,0],"Kab. Madiun":[4,0,26,9,0,1,0,1],"Kota Madiun":[6,0,12,13,0,13,0,0],"Kab. Magelang":[14,0,54,19,0,15,0,0],"Kota Magelang":[1,0,5,16,0,9,0,0],"Kab. Magetan":[3,0,12,0,0,4,0,0],"Kota Makassar":[32,3,69,93,19,44,1,2],"Kota Malang":[32,1,89,63,25,60,1,3],"Kab. Malang":[24,0,90,38,3,32,1,0],"Kota Manado":[1,0,4,12,0,15,0,0],"Kab. Maros":[2,0,1,2,0,0,0,0],"Kota Mataram":[6,0,22,23,0,18,0,0],"Kota Medan":[24,3,93,120,25,46,1,0],"Kab. Minahasa":[0,0,1,3,0,2,0,0],"Kab. Mojokerto":[20,0,50,14,0,14,0,0],"Kota Mojokerto":[0,0,4,15,0,12,0,0],"Kab. Muaro Jambi":[0,0,2,0,0,1,0,0],"Kab. Nganjuk":[0,0,0,1,0,0,0,0],"Kota Padang":[6,0,48,54,0,15,1,0],"Kab. Padang Pariaman":[0,0,1,1,0,0,0,0],"Kota Palembang":[28,1,78,62,18,19,0,0],"Kota Palu":[2,1,19,18,0,10,0,0],"Kab. Pekalongan":[15,1,85,69,22,13,0,5],"Kota Pekalongan":[23,1,24,42,12,8,0,1],"Kota Pekanbaru":[24,2,43,67,0,20,0,0],"Kab. Pemalang":[3,1,18,15,2,0,0,0],"Kota Pontianak":[3,0,37,22,0,6,0,0],"Kab. Purbalingga":[2,0,4,5,0,2,0,0],"Kab. Purwakarta":[4,0,39,16,0,6,0,0],"Kota Samarinda":[21,1,26,18,0,25,2,0],"Kota Semarang":[45,2,120,83,25,60,3,6],"Kab. Semarang":[1,0,10,6,0,3,0,0],"Kab. Serang":[4,0,12,2,0,2,0,1],"Kota Serang":[8,0,65,16,0,11,0,0],"Kab. Sidoarjo":[39,0,120,30,3,60,0,2],"Kab. Sigi":[0,0,0,0,0,4,0,0],"Kab. Sleman":[21,0,120,36,8,60,3,13],"Kab. Sragen":[2,0,23,7,0,0,0,0],"Kab. Subang":[0,0,0,0,0,1,0,0],"Kab. Sukabumi":[9,0,57,9,0,8,0,0],"Kota Sukabumi":[7,0,18,16,0,8,0,0],"Kab. Sukoharjo":[20,0,120,54,13,28,4,2],"Kab. Sumedang":[4,0,13,6,0,1,0,0],"Kota Surabaya":[76,7,120,120,25,60,8,7],"Kota Surakarta":[54,1,31,99,25,44,7,3],"Kab. Tabanan":[0,0,1,0,0,3,0,0],"Kota Tangerang":[11,1,120,120,18,52,3,0],"Kab. Tangerang":[24,0,110,39,14,52,1,7],"Kota Tangerang Selatan":[12,0,110,93,3,22,1,5],"Kota Tasikmalaya":[21,1,120,93,25,14,2,1],"Kab. Tasikmalaya":[5,0,47,10,3,8,0,1],"Kab. Tegal":[13,0,50,27,0,4,0,0],"Kota Tegal":[7,0,2,12,0,8,0,0],"Kab. Temanggung":[0,0,0,1,0,0,0,0],"Kab. Trenggalek":[0,0,8,0,0,0,0,0],"Kab. Tulungagung":[15,1,89,40,0,12,0,0],"Kota Yogyakarta":[10,1,55,58,25,48,2,2]}},c=document.getElementById("oh-cek"),s=document.getElementById("oh-kota"),j=document.getElementById("oh-jml"),r=document.getElementById("oh-rinci");
+if(!c||s.options.length)return;
+Object.keys(d.k).forEach(function(k){s.add(new Option(k,k))});s.value="Kota Bandung";
+function isi(){var a=d.k[s.value],n=a.reduce(function(x,y){return x+y},0);j.textContent=n+" kontak di "+s.value;r.textContent="";
+a.forEach(function(v,i){if(!v)return;var l=document.createElement("li"),b=document.createElement("b");l.textContent=d.t[i];b.textContent=v;l.appendChild(b);r.appendChild(l)})}
+s.onchange=isi;isi();c.hidden=false})();
+</script>
