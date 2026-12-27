@@ -1,7 +1,7 @@
 (function () {
   var app = document.getElementById('app'), cap = document.getElementById('cap');
   var data = null, supplier = {}, siap = null, KUNCI = 'owner-hijab';
-  var TAHAP = [['hijab', 'Grosir dan produsen hijab'], ['pusat', 'Pusat grosir dan pasar'], ['kain', 'Toko kain'], ['jahit', 'Konveksi dan jasa jahit'], ['printing', 'Printing dan laser cut'], ['label', 'Label merek'], ['kemasan', 'Kemasan'], ['alat', 'Alat jahit dan benang']];
+  var TAHAP = [['hijab', 'Grosir dan produsen hijab'], ['toko', 'Toko hijab, tanyakan harga grosir'], ['pusat', 'Pusat grosir dan pasar'], ['kain', 'Toko kain'], ['jahit', 'Konveksi dan jasa jahit'], ['printing', 'Printing dan laser cut'], ['label', 'Label merek'], ['kemasan', 'Kemasan'], ['alat', 'Alat jahit dan benang']];
   var KANAL = [['shopee_ongkir', 'Shopee, ikut Gratis Ongkir XTRA'], ['shopee_dasar', 'Shopee, tanpa program ongkir'], ['tiktok', 'TikTok Shop / Tokopedia'], ['wa', 'WhatsApp atau langsung']];
   var PESAN = {
     tidak_terdaftar: 'Email ini belum terdaftar. Pastikan sama dengan email saat membeli di Lynk. Kalau baru membayar, tunggu 1–2 menit lalu coba lagi.',
